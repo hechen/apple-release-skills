@@ -1,4 +1,3 @@
 interface:
   display_name: "Apple Release"
   short_description: "Check or deliver a specific Apple app build"
-  default_prompt: "Use $apple-release to check readiness for App Review without making changes."

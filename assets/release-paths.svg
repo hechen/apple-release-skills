@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">From a build to the next versions</title>
+  <desc id="desc">Three paths converge on a checked release package. The shipped change continues into three future branches.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".35">
+      <stop stop-color="#161833"/><stop offset=".55" stop-color="#101e37"/><stop offset="1" stop-color="#0b2936"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#4d8fa8" stop-opacity=".4"/><stop offset="1" stop-color="#19304e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="path" gradientUnits="userSpaceOnUse" x1="0" x2="1200">
+      <stop stop-color="#9883ff"/><stop offset=".35" stop-color="#d4caff"/>
+      <stop offset=".62" stop-color="#86fadd"/><stop offset="1" stop-color="#41d6c6"/>
+    </linearGradient>
+    <linearGradient id="lid" x2=".85" y2=".7">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#bcceff"/>
+    </linearGradient>
+    <linearGradient id="face" x2="0" y2="1">
+      <stop stop-color="#c8b8ff"/><stop offset="1" stop-color="#8176e9"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="6" r="1.25" fill="#a4c3e7" opacity=".22"/>
+    </pattern>
+    <g id="node"><circle r="14" fill="#111f36" stroke-width="5"/><circle r="5" stroke="none"/></g>
+    <path id="star" d="M0 -13Q1 0 13 0Q0 1 0 13Q-1 0 -13 0Q0 -1 0 -13Z"/>
+  </defs>
+  <rect width="1200" height="300" rx="24" fill="url(#night)"/>
+  <rect width="1200" height="300" rx="24" fill="url(#dots)"/>
+  <ellipse cx="600" cy="150" rx="342" ry="250" fill="url(#aura)"/>
+  <g stroke="#85c5e6" fill="none">
+    <circle cx="600" cy="150" r="127" opacity=".3" stroke-dasharray="3 8"/>
+    <circle cx="600" cy="150" r="110" opacity=".2"/>
+  </g>
+  <g fill="none" stroke="url(#path)" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+    <path d="M0 150H517 M683 150H1143"/>
+    <path d="M0 51H228C311 51 302 150 393 150M0 249H126C216 249 217 150 303 150"/>
+    <path d="M770 150C851 150 842 51 936 51H1056M867 150C952 150 941 249 1037 249H1150"/>
+    <path d="M1040 35l16 16-16 16M1127 134l16 16-16 16M1134 233l16 16-16 16"/>
+  </g>
+  <g stroke="#b6aaff" fill="#c0b6ff">
+    <use href="#node" x="93" y="51"/><use href="#node" x="227" y="51"/>
+    <use href="#node" x="165" y="150"/><use href="#node" x="393" y="150"/>
+    <use href="#node" x="99" y="249"/>
+  </g>
+  <g stroke="#75f4db" fill="#75f4db">
+    <use href="#node" x="770" y="150"/><use href="#node" x="937" y="51"/>
+    <use href="#node" x="1015" y="150"/><use href="#node" x="1059" y="249"/>
+  </g>
+  <g fill="#ffdb8a">
+    <use href="#star" x="469" y="78"/><use href="#star" x="732" y="223"/>
+    <use href="#star" transform="translate(699 57) scale(.63)"/>
+    <use href="#star" transform="translate(425 226) scale(.65)"/>
+  </g>
+  <g stroke="#101d36" stroke-width="5" stroke-linejoin="round">
+    <path fill="url(#face)" d="M517 108 600 149V239L517 198Z"/>
+    <path fill="#5a71d9" d="M600 149 683 108V198L600 239Z"/>
+    <path fill="url(#lid)" d="M517 108 600 67 683 108 600 149Z"/>
+    <path fill="#ffda8e" stroke="none" d="M545 96 571 83 651 122 625 135Z"/>
+    <path fill="#ffba63" stroke="none" d="M625 140 651 127V160L638 159 625 171Z"/>
+    <path d="m538 173 29 14m-29-1 16 8" fill="none" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="662" cy="199" r="39" fill="#81f9d9" stroke-width="7"/>
+    <path d="m645 199 12 12 22-25" fill="none" stroke-linecap="round" stroke-width="9"/>
+  </g>
+</svg>

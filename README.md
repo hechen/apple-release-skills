@@ -1,42 +1,44 @@
-# Apple release skills for Codex
+# Apple Release Skills for AI Agents
 
-Two independent skills for teams that ship Apple apps and maintain several versions at once. They guide Codex through decisions using your repository, checklists, CI, Fastlane lanes and store tools where available. Neither requires a particular release service or adds a pipeline.
+![Branch paths converge on a verified release package, then carry the shipped change into future versions.](assets/release-paths.svg)
 
-| Skill | Example request |
-| --- | --- |
-| [Apple Release](skills/apple-release/SKILL.md) | `$apple-release Check whether iOS 4.2 build 50 is ready for App Review. Leave the draft untouched.` |
-| [Version Branch Workflow](skills/version-branch-workflow/SKILL.md) | `$version-branch-workflow Plan a hotfix from the live Mac build. Main has moved ahead.` |
+Check a build before release. Trace it back to source when it goes live, then carry its fixes into every active version.
 
-Use either skill alone. When both are installed, the release record connects them. The store check identifies exactly what shipped. The branch workflow uses that revision to reconcile the baseline and each later version.
+## Install with your agent
 
-## Install
+Copy this prompt into your coding agent.
 
-From a reviewed checkout, copy one or both skill directories into your Codex skills directory. This shell example skips existing destinations, including symlinks. Remove a name from the loop to install just one.
+```text
+Review this repository first.
+https://github.com/hechen/apple-release-skills
 
-```sh
-(
-  set -eu
-  dest="${CODEX_HOME:-$HOME/.codex}/skills"
-  mkdir -p "$dest"
-  for name in apple-release version-branch-workflow; do
-    if [ -e "$dest/$name" ] || [ -L "$dest/$name" ]; then
-      echo "Skipped existing $name"
-      continue
-    fi
-    mkdir "$dest/$name"
-    cp -R "skills/$name/." "$dest/$name/"
-  done
-)
+Install both skills in your supported
+project folder. Preserve existing
+skills and customizations. Skip conflicts.
+Confirm discovery or explain any gaps.
+Make no other changes.
 ```
 
-Open a fresh Codex session and look for the installed names in the skill picker. If missing, restart Codex and check the location of each `SKILL.md`. Copies stay at the installed revision. Review differences before updating an existing installation.
+**No file access?** Open [Apple Release](skills/apple-release/SKILL.md) or [Version Branch Workflow](skills/version-branch-workflow/SKILL.md). Attach the file or paste its contents into chat with your request. Share redacted evidence for a read-only assessment. This works for the current conversation without installing anything.
 
-## Try it safely
+## Try a real release question
 
-Start with a read-only request. State the platform, version, build and stopping point. For example, “Distribute build 50 to internal QA only” and “Submit build 50 for review with manual release” authorize different actions. Check automated downstream effects before granting write access.
+**[Apple Release](skills/apple-release/SKILL.md)** checks a specific build through TestFlight, App Review and public availability.
 
-Use the [validation cases](VALIDATION.md) to try both skills without store access or production changes.
+> Is iOS 4.2 build 50 ready for review? A newer beta exists. Check the selected build and first purchase. Leave the draft alone.
 
-## License
+**[Version Branch Workflow](skills/version-branch-workflow/SKILL.md)** helps start version branches, cut hotfixes and carry released fixes forward.
 
-[MIT](LICENSE). Each skill includes the same license so it can be shared separately.
+> The release branch moved after launch. Find the commit that shipped and show which later versions still need the fix.
+
+**Use them together** when a release spans platforms.
+
+> Verify what’s live on iOS and Mac. Use those build records to plan branch updates. Keep everything read-only.
+
+Each skill works alone. Installing them grants no permission to upload, submit, release or change branches.
+
+## Setup and verification
+
+- [Supported locations, manual setup and optional CLI](INSTALL.md)
+- [What was tested and how to repeat it](VALIDATION.md)
+- [MIT license](LICENSE), included with each skill

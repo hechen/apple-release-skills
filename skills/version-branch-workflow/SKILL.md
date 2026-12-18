@@ -1,11 +1,14 @@
 ---
 name: version-branch-workflow
 description: Start or reuse a Git version branch, route feature PRs, cut a hotfix from live source, track submitted builds or reconcile a shipped revision across main and all active later versions.
+license: MIT
 ---
 
 # Version branch workflow
 
 Use the project's branching contract. In a shipped-baseline workflow, main represents production and each active version has its own integration branch. If main is a development trunk or the project uses another convention, follow that model. Resolve conflicting evidence before changing shared history.
+
+Use Git or equivalent repository and CI views. Without direct access, work from a redacted graph, branch tips, diffs, PR states and release records. State what is missing. Without write tools or fresh state, return a per-target plan with verification steps and leave execution pending.
 
 ## Map the release lines
 
@@ -19,7 +22,11 @@ Use the project's branching contract. In a shipped-baseline workflow, main repre
 - **Hotfix.** Trace the affected live version/build back to its exact source using deployment evidence plus CI or archive provenance. Cut or reuse a patch line from that source even if main has advanced. Exclude unrelated work, keep the fix isolated and track it for all later active lines. If platforms differ, resolve which build is affected before choosing a base.
 - **Candidate or submission.** Record platform, version, build, artifact or CI run, full source SHA, branch, timestamp and state. Append separate entries for replacements, submitted selections, approvals and live observations. Include review IDs when relevant. Never infer source from today's branch tip or move main on the strength of a beta, submission or approval.
 
-For Apple apps, use $apple-release if available to check store evidence or carry out the requested delivery. Otherwise use the project's authoritative release system. A branch operation grants no release permission.
+## Establish release evidence
+
+For an Apple release that still needs verification or delivery, look up `apple-release` in the client's skill list or read its SKILL.md from a trusted package if accessible. Pass the requested endpoint, allowed actions, platform, version/build, full SHA, CI or artifact evidence and any holds. Reuse verified results from the calling workflow. Resume here only for branch work already in scope.
+
+If working alone, match the release system's selected build to immutable source records and check actual availability by platform. For Apple apps, compare the released build in App Store Connect with the public storefront version. Ask for dated, redacted evidence if access is missing. Keep unverified mappings pending. A branch operation grants no release permission.
 
 ## Reconcile verified production changes
 
