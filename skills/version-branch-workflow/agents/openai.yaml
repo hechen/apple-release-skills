@@ -1,0 +1,4 @@
+interface:
+  display_name: "Version Branch Workflow"
+  short_description: "Plan version branches and carry shipped fixes forward"
+  default_prompt: "Use $version-branch-workflow to identify the shipped revision and plan updates to every active version branch."
