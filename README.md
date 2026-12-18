@@ -12,11 +12,13 @@ Copy this prompt into your coding agent.
 Review this repository first.
 https://github.com/hechen/apple-release-skills
 
-Install both skills in your supported
-project folder. Preserve existing
-skills and customizations. Skip conflicts.
-Confirm discovery or explain any gaps.
-Make no other changes.
+Install both skills where
+your client looks for them
+in this project. Skip existing
+copies and preserve all
+customizations. Make no other
+changes. Confirm discovery
+or explain what’s missing.
 ```
 
 **No file access?** Open [Apple Release](skills/apple-release/SKILL.md) or [Version Branch Workflow](skills/version-branch-workflow/SKILL.md). Attach the file or paste its contents into chat with your request. Share redacted evidence for a read-only assessment. This works for the current conversation without installing anything.
